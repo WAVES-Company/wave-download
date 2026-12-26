@@ -13,12 +13,13 @@ window.wave = {
     "apk": "downloads/wave.apk",
     "windows": "downloads/Wave-Windows.zip",
     "linux": "downloads/wave-linux-x64.tar.gz",
-    "mac": ""
+    "mac": "https://github.com/WAVES-Company/wave-download/releases/download/macos-v3.2.2/Wave-macOS.zip"
   },
   "sizes": {
     "windows": "50.9 MB",
     "apk": "111.1 MB",
-    "linux": "74.0 MB"
+    "linux": "74.0 MB",
+    "mac": "58.4 MB"
   },
   "parts": {
     "apk": {
