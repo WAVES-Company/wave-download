@@ -118,3 +118,5 @@ nav a{font-weight:720}
 .platform small+svg:last-child{margin-left:0}
 a.platform small{font-variant-numeric:tabular-nums}
 @media (min-width:781px) and (max-width:960px){a.platform small{max-width:106px;text-align:right}}
+
+.bot-link{font-size:14px;font-weight:700;color:#0965ac;padding:8px 12px;border-radius:22px;background:#edf5fa}.bot-link:hover{background:#e2eef7}
