@@ -1,0 +1,48 @@
+name: Build Wave for macOS
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/macos.yml'
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: WAVES-Company/wave
+          ref: 9f48d3f5f3869c3ba00e3c38b006c78ade54a952
+          path: source
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.41.9'
+      - name: Restore public app configuration
+        run: |
+          python3 - <<'PY'
+          import json, io, tarfile, hashlib
+          from pathlib import Path
+          config = json.loads(Path('config.js').read_text().split('=', 1)[1].strip().rstrip(';'))
+          package = config['parts']['linux']
+          data = b''.join(Path(p).read_bytes() for p in package['paths'])
+          assert hashlib.sha256(data).hexdigest() == package['sha']
+          with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
+              Path('source/.env').write_bytes(archive.extractfile('bundle/data/flutter_assets/.env').read())
+          PY
+      - name: Build and package
+        working-directory: source
+        run: |
+          flutter pub get
+          flutter build macos --release
+          app=$(find build/macos/Build/Products/Release -maxdepth 1 -name '*.app' -print -quit)
+          test -d "$app"
+          ditto -c -k --sequesterRsrc --keepParent "$app" ../Wave-macOS.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Wave-macOS
+          path: Wave-macOS.zip
