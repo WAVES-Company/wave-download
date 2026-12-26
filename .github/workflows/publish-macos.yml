@@ -1,0 +1,24 @@
+name: Publish macOS build
+on: workflow_dispatch
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Wave-macOS
+          run-id: 52015013438
+          github-token: ${{ github.token }}
+      - name: Inspect and publish app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          unzip -tq Wave-macOS.zip
+          unzip -q Wave-macOS.zip 'wave.app/Contents/Info.plist' 'wave.app/Contents/MacOS/*'
+          file wave.app/Contents/MacOS/*
+          python3 -c "import plistlib; p=plistlib.load(open('wave.app/Contents/Info.plist','rb')); print(p.get('CFBundleShortVersionString'), p.get('LSMinimumSystemVersion'))"
+          gh release create macos-v3.2.2 Wave-macOS.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Wave 3.2.2 for macOS' --notes 'Download the ZIP and extract wave.app. This build has no Apple Developer ID notarization.'
