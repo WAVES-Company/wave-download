@@ -1,4 +1,4 @@
-name: Publish macOS build
+name: Publish Wave desktop builds
 on: workflow_dispatch
 permissions:
   actions: read
@@ -9,16 +9,20 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: Wave-macOS
-          run-id: 52015013438
+          pattern: Wave-*
+          merge-multiple: true
+          run-id: 52768675424
           github-token: ${{ github.token }}
       - name: Inspect and publish app
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
+          unzip -tq Wave-Windows.zip
+          unzip -Z1 Wave-Windows.zip | tr '\\' '/' | grep -Fx wave.exe
+          unzip -Z1 Wave-Windows.zip | tr '\\' '/' | grep -Fx data/flutter_assets/.env
           unzip -tq Wave-macOS.zip
           unzip -q Wave-macOS.zip 'wave.app/Contents/Info.plist' 'wave.app/Contents/MacOS/*'
           file wave.app/Contents/MacOS/*
           python3 -c "import plistlib; p=plistlib.load(open('wave.app/Contents/Info.plist','rb')); print(p.get('CFBundleShortVersionString'), p.get('LSMinimumSystemVersion'))"
-          gh release create macos-v3.2.2 Wave-macOS.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Wave 3.2.2 for macOS' --notes 'Download the ZIP and extract wave.app. This build has no Apple Developer ID notarization.'
+          gh release create v3.2.3 Wave-macOS.zip Wave-Windows.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Wave 3.2.3' --notes 'Extract the ZIP for your platform. The macOS app has no Apple notarization.'
