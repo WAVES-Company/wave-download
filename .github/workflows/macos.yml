@@ -1,4 +1,4 @@
-name: Build Wave for macOS
+name: Build Wave desktop
 on:
   workflow_dispatch:
   push:
@@ -7,15 +7,19 @@ on:
 permissions:
   contents: read
 jobs:
-  macos:
-    runs-on: macos-26
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, windows-2022]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
           repository: WAVES-Company/wave
-          ref: 9f48d3f5f3869c3ba00e3c38b006c78ade54a952
+          ref: 4ccc630dfcfd7cbf0b019ffe1a1507d129ce6297
           path: source
           persist-credentials: false
       - uses: subosito/flutter-action@v2
@@ -23,6 +27,7 @@ jobs:
           channel: stable
           flutter-version: '3.44.0'
       - name: Restore public app configuration
+        shell: bash
         run: |
           python3 - <<'PY'
           import json, io, tarfile, hashlib
@@ -34,7 +39,16 @@ jobs:
           with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
               Path('source/.env').write_bytes(archive.extractfile('bundle/data/flutter_assets/.env').read())
           PY
+      - name: Build Windows
+        if: runner.os == 'Windows'
+        working-directory: source
+        run: |
+          flutter pub get
+          flutter build windows --release
+          if ($LASTEXITCODE) { exit 1 }
+          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath ../Wave-Windows.zip
       - name: Build and package
+        if: runner.os == 'macOS' 
         working-directory: source
         run: |
           /usr/libexec/PlistBuddy -c 'Add :com.apple.security.network.client bool true' macos/Runner/Release.entitlements
@@ -46,5 +60,6 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent "$app" ../Wave-macOS.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: Wave-macOS
-          path: Wave-macOS.zip
+          name: Wave-${{ runner.os }}
+          path: Wave-*.zip
+          if-no-files-found: error
