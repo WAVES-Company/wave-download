@@ -11,15 +11,15 @@ window.wave = {
   ],
   "builds": {
     "apk": "downloads/wave.apk",
-    "windows": "downloads/Wave-Windows.zip",
+    "windows": "https://github.com/WAVES-Company/wave-download/releases/download/v3.2.3/Wave-Windows.zip",
     "linux": "downloads/wave-linux-x64.tar.gz",
-    "mac": "https://github.com/WAVES-Company/wave-download/releases/download/macos-v3.2.2/Wave-macOS.zip"
+    "mac": "https://github.com/WAVES-Company/wave-download/releases/download/v3.2.3/Wave-macOS.zip"
   },
   "sizes": {
-    "windows": "50.9 MB",
+    "windows": "17.4 MB",
     "apk": "111.3 MB",
     "linux": "40.2 MB",
-    "mac": "58.4 MB"
+    "mac": "24.6 MB"
   },
   "parts": {
     "apk": {
@@ -32,16 +32,6 @@ window.wave = {
         "downloads/wave.apk.02.bin",
         "downloads/wave.apk.03.bin",
         "downloads/wave.apk.04.bin"
-      ]
-    },
-    "windows": {
-      "name": "Wave-Windows.zip",
-      "size": 50883461,
-      "sha": "b9c5abdccde5cfd5e941339bd77d9c9aa4e0ec413873b5db292879a22fa52156",
-      "paths": [
-        "downloads/Wave-Windows.zip.00.bin",
-        "downloads/Wave-Windows.zip.01.bin",
-        "downloads/Wave-Windows.zip.02.bin"
       ]
     },
     "linux": {
