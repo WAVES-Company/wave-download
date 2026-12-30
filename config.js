@@ -17,15 +17,15 @@ window.wave = {
   },
   "sizes": {
     "windows": "50.9 MB",
-    "apk": "111.1 MB",
-    "linux": "74.0 MB",
+    "apk": "111.3 MB",
+    "linux": "40.2 MB",
     "mac": "58.4 MB"
   },
   "parts": {
     "apk": {
       "name": "wave.apk",
-      "size": 111111279,
-      "sha": "9456863d2dfb0a39c75887faa3fce46332edaf62bf6ef46958c14187c2d7d20a",
+      "size": 111259499,
+      "sha": "e9d53b83742cf51783927c8ab3dbd892642834f541a72402f424e6c88df7378f",
       "paths": [
         "downloads/wave.apk.00.bin",
         "downloads/wave.apk.01.bin",
@@ -46,13 +46,11 @@ window.wave = {
     },
     "linux": {
       "name": "wave-linux-x64.tar.gz",
-      "size": 73955109,
-      "sha": "4ca5091dd961212a93d90fa877e0674ecdda8c9eefea18160e033b02b1f559ac",
+      "size": 40228538,
+      "sha": "47a85e8acec62e637bd5b0a30e3fdfd442087d9a56f11f7a51ad5c0516687cb8",
       "paths": [
         "downloads/wave-linux-x64.tar.gz.00.bin",
-        "downloads/wave-linux-x64.tar.gz.01.bin",
-        "downloads/wave-linux-x64.tar.gz.02.bin",
-        "downloads/wave-linux-x64.tar.gz.03.bin"
+        "downloads/wave-linux-x64.tar.gz.01.bin"
       ]
     }
   }
